@@ -1,0 +1,68 @@
+stages:
+  - test
+  - deploy
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip/
+
+# ── Test stage ──────────────────────────────────────────────────────────────
+
+test:
+  stage: test
+  image: python:3.10-slim
+  before_script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - python -m pytest tests/ -v --tb=short
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    paths:
+      - report.xml
+    expire_in: 7 days
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+
+lint:
+  stage: test
+  image: python:3.10-slim
+  before_script:
+    - pip install pyflakes
+  script:
+    - python -m pyflakes src/
+  allow_failure: true
+
+# ── Deploy stage ─────────────────────────────────────────────────────────────
+
+deploy:
+  stage: deploy
+  image: python:3.10-slim
+  before_script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - echo "Verifying pipeline runs end-to-end before deploy..."
+    - PYTHONPATH=. python src/ingestion/data_loader.py
+    - PYTHONPATH=. python src/preprocessing/cleaner.py
+    - PYTHONPATH=. python src/models/clustering.py
+    - PYTHONPATH=. python src/models/predictor.py
+    - PYTHONPATH=. python src/recommendation/ranker.py
+    - echo "All pipeline stages verified."
+    - echo "Starting Streamlit dashboard..."
+    - nohup streamlit run src/dashboard/app.py
+        --server.port=8501
+        --server.headless=true
+        --server.address=0.0.0.0 &
+    - sleep 5
+    - echo "Dashboard launched on port 8501."
+  environment:
+    name: production
+    url: http://localhost:8501
+  only:
+    - main
+  when: manual
