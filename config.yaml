@@ -1,0 +1,15 @@
+impact_score:
+  weights:
+    traffic: 0.2
+    conversion_rate: 0.35
+    ltv: 0.25
+    churn_risk: 0.1
+    error_rate: 0.1
+
+clustering:
+  k: 3
+  random_state: 42
+
+priority_thresholds:
+  high: 0.7
+  medium: 0.4
