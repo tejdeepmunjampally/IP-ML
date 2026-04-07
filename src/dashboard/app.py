@@ -171,7 +171,7 @@ with st.spinner("Running ML pipeline…"):
 
 raw_preview = pd.read_csv(StringIO(csv_bytes.decode("utf-8")))
 with st.expander("Raw data preview", expanded=False):
-    st.dataframe(raw_preview, use_container_width=True)
+    st.dataframe(raw_preview, width="stretch")
 
 col_a, col_b, col_c = st.columns(3)
 col_a.metric("Total Sessions", len(raw_preview))
@@ -204,7 +204,7 @@ def _highlight_priority(row: pd.Series) -> list[str]:
 
 
 styled = table_df.style.apply(_highlight_priority, axis=1)
-st.dataframe(styled, use_container_width=True, height=380)
+st.dataframe(styled, width="stretch", height=380)
 
 # Priority breakdown pills
 high_n = (ranked_df["priority"] == "HIGH").sum()
@@ -249,7 +249,7 @@ fig_bar.add_vline(x=0.7, line_dash="dash", line_color="#e74c3c",
                   annotation_text="HIGH threshold", annotation_position="top right")
 fig_bar.add_vline(x=0.4, line_dash="dash", line_color="#f39c12",
                   annotation_text="MEDIUM threshold", annotation_position="top right")
-st.plotly_chart(fig_bar, use_container_width=True)
+st.plotly_chart(fig_bar, width="stretch")
 
 st.divider()
 
@@ -281,7 +281,7 @@ fig_scatter = px.scatter(
 )
 fig_scatter.update_traces(marker=dict(size=7))
 fig_scatter.update_layout(height=450, margin=dict(l=10, r=10, t=50, b=10))
-st.plotly_chart(fig_scatter, use_container_width=True)
+st.plotly_chart(fig_scatter, width="stretch")
 
 # Cluster summary table
 cluster_summary = (
@@ -294,7 +294,7 @@ cluster_summary = (
     .rename(columns={"cluster_label": "Cluster"})
 )
 with st.expander("Cluster summary statistics"):
-    st.dataframe(cluster_summary, use_container_width=True)
+    st.dataframe(cluster_summary, width="stretch")
 
 st.divider()
 
@@ -412,7 +412,7 @@ with result_col:
         )
     )
     fig_gauge.update_layout(height=260, margin=dict(l=20, r=20, t=40, b=10))
-    st.plotly_chart(fig_gauge, use_container_width=True)
+    st.plotly_chart(fig_gauge, width="stretch")
 
 st.divider()
 
