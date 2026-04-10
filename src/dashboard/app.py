@@ -195,6 +195,7 @@ PLOT_LAYOUT = dict(
 
 PRIORITY_COLORS = {"HIGH": "#ef4444", "MEDIUM": "#f59e0b", "LOW": "#22c55e"}
 CLUSTER_COLORS  = {"high_value": "#34d399", "drop_off": "#fb923c", "low_value": "#f87171"}
+CLUSTER_FILL    = {"high_value": "rgba(52,211,153,0.15)", "drop_off": "rgba(251,146,60,0.15)", "low_value": "rgba(248,113,113,0.15)"}
 
 # ---------------------------------------------------------------------------
 # Cached helpers
@@ -503,7 +504,7 @@ with d2:
                 fill="toself",
                 name=crow["Cluster"],
                 line_color=CLUSTER_COLORS.get(crow["Cluster"], "#888"),
-                fillcolor=CLUSTER_COLORS.get(crow["Cluster"], "#888").replace(")", ",0.15)").replace("rgb", "rgba") if "rgb" in CLUSTER_COLORS.get(crow["Cluster"], "#888") else CLUSTER_COLORS.get(crow["Cluster"], "#888") + "26",
+                fillcolor=CLUSTER_FILL.get(crow["Cluster"], "rgba(136,136,136,0.15)"),
             )
         )
     fig_radar = go.Figure(fig_radar_list)
