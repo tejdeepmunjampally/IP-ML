@@ -1,4 +1,7 @@
 # Domain Forge AI
+## 🚀 Live Demo
+
+[**🌐 Try Domain Forge AI**](https://domain-red-q9xxestbhuqcncveqerxzo.streamlit.app)
 
 ML-powered decision system that scores and prioritizes website domains for redesign based on revenue impact and user retention signals.
 
